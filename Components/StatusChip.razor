@@ -1,0 +1,13 @@
+<span class="chip chip-@Status.ToString().ToLowerInvariant()">@Label</span>
+
+@code {
+    [Parameter] public Status Status { get; set; }
+    private string Label => Status switch
+    {
+        Status.Todo => "To do",
+        Status.Doing => "In progress",
+        Status.Blocked => "Blocked",
+        Status.Done => "Done",
+        _ => Status.ToString()
+    };
+}

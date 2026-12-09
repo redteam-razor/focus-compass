@@ -1,0 +1,99 @@
+@page "/"
+@inject PlanService Plans
+
+<PageTitle>Focus Compass</PageTitle>
+
+@if (_plan is null)
+{
+    <p class="loading">Loading your compass…</p>
+}
+else
+{
+    <section class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">@_plan.Season</p>
+            <h1>@_plan.Vision</h1>
+            @if (_plan.Principles.Count > 0)
+            {
+                <ul class="principles">
+                    @foreach (var p in _plan.Principles) { <li>@p</li> }
+                </ul>
+            }
+            <p class="updated">Last updated by Chief @Dates.Relative(_plan.Updated)</p>
+        </div>
+        <div class="hero-stats">
+            <Ring Value="_plan.Progress" Color="#f5c46b" Size="150" />
+            <div class="stat-grid">
+                <div><b>@_plan.Priorities.Count</b><span>priorities</span></div>
+                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Doing)</b><span>in motion</span></div>
+                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Done)</b><span>done</span></div>
+                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Blocked)</b><span>blocked</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Focus now</h2>
+        <div class="focus-strip">
+            @foreach (var (p, a, t) in _plan.FocusTasks)
+            {
+                <a class="focus-card" href="@($"p/{p.Id}")" style="--accent:@p.Color">
+                    <span class="focus-pri">@p.Icon @p.Name · @a.Name</span>
+                    <span class="focus-title">@t.Title</span>
+                    <span class="focus-meta">
+                        <StatusChip Status="t.Status" />
+                        @if (t.Due is { } due) { <span class="due">due @Dates.Relative(due)</span> }
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Life priorities</h2>
+        <div class="pri-grid">
+            @foreach (var p in _plan.Priorities.OrderBy(p => p.Rank))
+            {
+                <a class="pri-card" href="@($"p/{p.Id}")" style="--accent:@p.Color">
+                    <div class="pri-head">
+                        <span class="pri-rank">@p.Rank</span>
+                        <span class="pri-icon">@p.Icon</span>
+                        <Ring Value="p.Progress" Color="@p.Color" Size="64" />
+                    </div>
+                    <h3>@p.Name</h3>
+                    <p class="pri-why">@p.Why</p>
+                    <div class="bar"><span style="width:@Pct(p.Progress)"></span></div>
+                    <div class="pri-counts">
+                        <span>@p.Areas.Count areas</span>
+                        <span>@p.Count(Status.Doing) in progress</span>
+                        <span>@p.Count(Status.Done)/@p.Tasks.Count() done</span>
+                    </div>
+                    @if (p.NextMilestone is { } m)
+                    {
+                        <div class="pri-next">⚑ @m.Title <em>@Dates.Short(m.Date)</em></div>
+                    }
+                </a>
+            }
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Milestones ahead</h2>
+        <ol class="timeline">
+            @foreach (var (p, m) in _plan.UpcomingMilestones(Dates.Today).Take(10))
+            {
+                <li style="--accent:@p.Color">
+                    <span class="tl-date">@Dates.Short(m.Date)</span>
+                    <span class="tl-dot"></span>
+                    <span class="tl-body"><b>@m.Title</b><small>@p.Icon @p.Name · @Dates.Relative(m.Date)</small></span>
+                </li>
+            }
+        </ol>
+    </section>
+}
+
+@code {
+    private Plan? _plan;
+    protected override async Task OnInitializedAsync() => _plan = await Plans.GetAsync();
+    private static string Pct(double v) => $"{Math.Round(v * 100)}%";
+}

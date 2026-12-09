@@ -1,0 +1,14 @@
+@inherits LayoutComponentBase
+
+<div class="aurora" aria-hidden="true"></div>
+<header class="topbar">
+    <a class="brand" href="">
+        <span class="brand-mark">◎</span>
+        <span>Focus Compass</span>
+    </a>
+    <span class="topbar-date">@Dates.Long(Dates.Today)</span>
+</header>
+<main class="shell">
+    @Body
+</main>
+<footer class="foot">Kept up to date by Chief · edit <code>wwwroot/data/priorities.json</code></footer>

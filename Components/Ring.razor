@@ -1,0 +1,17 @@
+@* Progress ring: value 0..1 *@
+<svg class="ring" viewBox="0 0 120 120" width="@Size" height="@Size" role="img" aria-label="@($"{Pct}% complete")">
+    <circle cx="60" cy="60" r="52" class="ring-track" />
+    <circle cx="60" cy="60" r="52" class="ring-fill" stroke="@Color"
+            stroke-dasharray="@Circ" stroke-dashoffset="@Offset" transform="rotate(-90 60 60)" />
+    <text x="60" y="60" class="ring-label" dominant-baseline="central" text-anchor="middle">@Pct<tspan class="ring-pct">%</tspan></text>
+</svg>
+
+@code {
+    [Parameter] public double Value { get; set; }
+    [Parameter] public string Color { get; set; } = "#7c9cff";
+    [Parameter] public int Size { get; set; } = 84;
+    private const double R = 52;
+    private static string Circ => (2 * Math.PI * R).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    private string Offset => (2 * Math.PI * R * (1 - Math.Clamp(Value, 0, 1))).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    private int Pct => (int)Math.Round(Math.Clamp(Value, 0, 1) * 100);
+}

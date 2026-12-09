@@ -1,0 +1,104 @@
+@page "/p/{Id}"
+@inject PlanService Plans
+
+@if (_p is null)
+{
+    <p class="loading">@(_loaded ? "That priority isn't on the compass." : "Loading…")</p>
+    <a class="back" href="">← All priorities</a>
+}
+else
+{
+    <PageTitle>@_p.Name · Focus Compass</PageTitle>
+    <a class="back" href="">← All priorities</a>
+
+    <section class="detail-hero" style="--accent:@_p.Color">
+        <div>
+            <p class="eyebrow">Priority @_p.Rank</p>
+            <h1><span class="pri-icon big">@_p.Icon</span> @_p.Name</h1>
+            <p class="detail-why">@_p.Why</p>
+            @if (!string.IsNullOrWhiteSpace(_p.Outcome))
+            {
+                <p class="detail-outcome"><span>What good looks like</span>@_p.Outcome</p>
+            }
+        </div>
+        <Ring Value="_p.Progress" Color="@_p.Color" Size="140" />
+    </section>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+        @foreach (var f in Filters)
+        {
+            <button class="@(f == _filter ? "on" : "")" @onclick="() => _filter = f">@FilterLabel(f)</button>
+        }
+    </div>
+
+    <section class="area-grid" style="--accent:@_p.Color">
+        @foreach (var a in _p.Areas)
+        {
+            <article class="area">
+                <header>
+                    <h3>@a.Name</h3>
+                    <span class="area-pct">@Math.Round(a.Progress * 100)%</span>
+                </header>
+                @if (!string.IsNullOrWhiteSpace(a.Note)) { <p class="area-note">@a.Note</p> }
+                <div class="bar"><span style="width:@($"{Math.Round(a.Progress * 100)}%")"></span></div>
+                <ul class="tasks">
+                    @foreach (var t in a.Tasks.Where(Matches))
+                    {
+                        <li class="task task-@t.Status.ToString().ToLowerInvariant()">
+                            <span class="tick">@(t.Status == Status.Done ? "✓" : t.Focus ? "★" : "")</span>
+                            <span class="task-body">
+                                <span class="task-title">@t.Title</span>
+                                @if (!string.IsNullOrWhiteSpace(t.Note)) { <small>@t.Note</small> }
+                            </span>
+                            <span class="task-meta">
+                                <StatusChip Status="t.Status" />
+                                @if (t.Due is { } d) { <span class="due">@Dates.Short(d)</span> }
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </article>
+        }
+    </section>
+
+    @if (_p.Milestones.Count > 0)
+    {
+        <section>
+            <h2 class="section-title">Milestones</h2>
+            <ol class="timeline" style="--accent:@_p.Color">
+                @foreach (var m in _p.Milestones.OrderBy(m => m.Date))
+                {
+                    <li class="@(m.Done ? "done" : "")">
+                        <span class="tl-date">@Dates.Short(m.Date)</span>
+                        <span class="tl-dot"></span>
+                        <span class="tl-body"><b>@m.Title</b><small>@(m.Done ? "Achieved" : Dates.Relative(m.Date))</small></span>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+}
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+    private Priority? _p;
+    private bool _loaded;
+    private Status? _filter;
+    private static readonly Status?[] Filters = [null, Status.Doing, Status.Todo, Status.Blocked, Status.Done];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var plan = await Plans.GetAsync();
+        _p = plan.Priorities.FirstOrDefault(p => string.Equals(p.Id, Id, StringComparison.OrdinalIgnoreCase));
+        _loaded = true;
+    }
+
+    private bool Matches(TaskItem t) => _filter is null || t.Status == _filter;
+    private static string FilterLabel(Status? s) => s switch
+    {
+        null => "All",
+        Status.Doing => "In progress",
+        Status.Todo => "To do",
+        _ => s.ToString()!
+    };
+}

@@ -1,0 +1,6 @@
+bin/
+obj/
+out/
+.dotnet/
+dotnet-install.sh
+.vercel

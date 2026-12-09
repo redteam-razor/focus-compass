@@ -1,0 +1,195 @@
+{
+  "owner": "Reid",
+  "season": "Season 1 · Dec 2026 – Apr 2027",
+  "vision": "Work with focus, let AI carry the load, and spend the time won on my family, my deen and my craft.",
+  "updated": "2026-12-09",
+  "principles": [
+    "Home by 4:30 for the kids",
+    "Deep work before shallow work",
+    "Delegate to AI first",
+    "Move the body every day",
+    "Small steps, every day"
+  ],
+  "priorities": [
+    {
+      "id": "deen",
+      "rank": 1,
+      "name": "Deen",
+      "icon": "☾",
+      "color": "#5ed69b",
+      "why": "The anchor for everything else. Grow in knowledge and practice, and lead the family by example.",
+      "outcome": "A steady daily practice and a learning habit the kids see and share.",
+      "areas": [
+        { "name": "Daily practice", "tasks": [
+          { "title": "Anchor the day around prayer times", "status": "Doing", "focus": true },
+          { "title": "Daily Qur'an reading, even a few verses", "status": "Todo" }
+        ]},
+        { "name": "Learning", "tasks": [
+          { "title": "Choose a study track and teacher or course", "status": "Todo" },
+          { "title": "Weekly family learning circle", "status": "Todo" }
+        ]}
+      ],
+      "milestones": [
+        { "title": "Study track chosen", "date": "2026-12-31" }
+      ]
+    },
+    {
+      "id": "family",
+      "rank": 2,
+      "name": "Family",
+      "icon": "♥",
+      "color": "#ff8fa3",
+      "why": "Five kids and a marriage to invest in. Be present, guide them, and build memories together.",
+      "outcome": "Every child gets regular one-on-one time; a weekly rhythm with my wife that we protect.",
+      "areas": [
+        { "name": "Presence", "tasks": [
+          { "title": "Home by 4:30 on weekdays", "status": "Doing", "focus": true },
+          { "title": "Phone-free family dinner", "status": "Todo" }
+        ]},
+        { "name": "Guidance", "tasks": [
+          { "title": "Monthly one-on-one with each child", "status": "Todo" },
+          { "title": "Weekly date time with my wife", "status": "Todo" }
+        ]},
+        { "name": "Adventures", "tasks": [
+          { "title": "Plan a December holiday family outing", "status": "Todo", "due": "2026-12-20" },
+          { "title": "Forest walk with the kids", "status": "Done" }
+        ]}
+      ],
+      "milestones": [
+        { "title": "First round of one-on-ones done", "date": "2027-01-31" }
+      ]
+    },
+    {
+      "id": "craft",
+      "rank": 3,
+      "name": "Craft: AI-enabled .NET lead",
+      "icon": "⌘",
+      "color": "#7c9cff",
+      "why": "Become an AI-enabled .NET tech lead or architect through a 16-week curriculum and real, deployed projects.",
+      "outcome": "Three working projects and a deployed AI capstone by 11 April 2027, ready for lead roles.",
+      "areas": [
+        { "name": "Phase 1 · Modern C# and OO", "note": "Weeks 1–3, 7 Dec – 10 Jan", "tasks": [
+          { "title": "Week 1: records, nullable types, pattern matching, LINQ", "status": "Doing", "due": "2026-12-13", "focus": true },
+          { "title": "Project 1 repo, domain model and first xUnit tests", "status": "Doing", "due": "2026-12-13" },
+          { "title": "Week 2: SOLID, generics, Composite and Strategy", "status": "Todo", "due": "2026-12-20" },
+          { "title": "Recursive look-through with cycle detection", "status": "Todo", "due": "2026-12-20" }
+        ]},
+        { "name": "Phase 2 · ASP.NET Core back end", "note": "Weeks 4–7, 11 Jan – 7 Feb", "tasks": [
+          { "title": "API skeleton, middleware, DI and options", "status": "Todo", "due": "2027-01-17" },
+          { "title": "Secure, tested REST API (Project 2)", "status": "Todo", "due": "2027-02-07" }
+        ]},
+        { "name": "Phase 3 · TypeScript and Angular", "note": "Weeks 8–11, 8 Feb – 7 Mar", "tasks": [
+          { "title": "Angular client for the API (Project 3)", "status": "Todo", "due": "2027-03-07" }
+        ]},
+        { "name": "Phase 4 and capstone", "note": "Weeks 12–16, 8 Mar – 11 Apr", "tasks": [
+          { "title": "CI/CD, architecture decisions, code review and mentoring", "status": "Todo", "due": "2027-03-28" },
+          { "title": "AI assistant capstone with evaluations", "status": "Todo", "due": "2027-04-11" }
+        ]},
+        { "name": "AI deep dives", "note": "Self-guided .NET AI tutorials", "tasks": [
+          { "title": "Microsoft.Extensions.AI hands-on tutorial", "status": "Todo", "focus": true },
+          { "title": "Build this Focus Compass in Blazor", "status": "Done" }
+        ]}
+      ],
+      "milestones": [
+        { "title": "Phase 1 complete: Project 1 on GitHub", "date": "2027-01-10" },
+        { "title": "Phase 2 complete: REST API; start applying", "date": "2027-02-07" },
+        { "title": "Phase 3 complete: Angular client", "date": "2027-03-07" },
+        { "title": "Phase 4 complete: senior signals", "date": "2027-03-28" },
+        { "title": "Capstone deployed", "date": "2027-04-11" }
+      ]
+    },
+    {
+      "id": "health",
+      "rank": 4,
+      "name": "Health and fitness",
+      "icon": "▲",
+      "color": "#f5a35b",
+      "why": "Energy for everything else. Gym, MTB, hiking and motorcycle miles.",
+      "outcome": "Training four or more times a week and fit for a big ride or hike this season.",
+      "areas": [
+        { "name": "Training", "tasks": [
+          { "title": "Weekday morning gym sessions", "status": "Doing" },
+          { "title": "60-minute MTB ride", "status": "Todo", "focus": true },
+          { "title": "Forest walk, 60 minutes", "status": "Doing" }
+        ]},
+        { "name": "Adventures", "tasks": [
+          { "title": "Pick a target ride or hike event", "status": "Todo" }
+        ]}
+      ],
+      "milestones": [
+        { "title": "Target event chosen", "date": "2027-01-15" }
+      ]
+    },
+    {
+      "id": "career",
+      "rank": 5,
+      "name": "Day job",
+      "icon": "◆",
+      "color": "#c5a3ff",
+      "why": "Deliver well as domain owner and delivery lead, within a tight 7 to 4 day.",
+      "outcome": "Priorities closed by 4 PM, with AI used to cut admin.",
+      "areas": [
+        { "name": "Rhythm", "tasks": [
+          { "title": "7 AM check-in and admin block", "status": "Doing" },
+          { "title": "Close out priorities by 4 PM", "status": "Doing" }
+        ]},
+        { "name": "AI leverage", "tasks": [
+          { "title": "List admin tasks AI could take over", "status": "Todo" }
+        ]}
+      ],
+      "milestones": []
+    },
+    {
+      "id": "consultancy",
+      "rank": 6,
+      "name": "Side consultancy",
+      "icon": "✦",
+      "color": "#4fd1e8",
+      "why": "Build an independent practice in agile delivery and AI-enabled .NET.",
+      "outcome": "A clear offer and a first paying client.",
+      "areas": [
+        { "name": "Foundations", "tasks": [
+          { "title": "Define the offer and ideal client", "status": "Todo" },
+          { "title": "Simple site and LinkedIn positioning", "status": "Todo" }
+        ]}
+      ],
+      "milestones": [
+        { "title": "Offer defined", "date": "2027-02-28" }
+      ]
+    },
+    {
+      "id": "finances",
+      "rank": 7,
+      "name": "Finances",
+      "icon": "◎",
+      "color": "#f5c46b",
+      "why": "Get organised so money supports the family's goals.",
+      "outcome": "One clear view of budget, savings and goals, reviewed monthly.",
+      "areas": [
+        { "name": "Organise", "tasks": [
+          { "title": "Set up a monthly budget review", "status": "Todo" },
+          { "title": "Write down family financial goals", "status": "Todo" }
+        ]}
+      ],
+      "milestones": [
+        { "title": "First monthly review", "date": "2027-01-31" }
+      ]
+    },
+    {
+      "id": "home",
+      "rank": 8,
+      "name": "House renovation",
+      "icon": "⌂",
+      "color": "#a3d977",
+      "why": "Make the home work for a family of seven.",
+      "outcome": "A phased plan with a budget, and the first project done.",
+      "areas": [
+        { "name": "Plan", "tasks": [
+          { "title": "List projects and rank them", "status": "Todo" },
+          { "title": "Budget and timeline for phase 1", "status": "Todo" }
+        ]}
+      ],
+      "milestones": []
+    }
+  ]
+}
