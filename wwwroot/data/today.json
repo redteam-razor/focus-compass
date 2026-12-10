@@ -1,0 +1,65 @@
+{
+  "generated": "2026-12-10T10:20:00+02:00",
+  "days": [
+    {
+      "date": "2026-12-10",
+      "events": [
+        { "start": "06:30", "end": "07:45", "title": "Consulting lead gen: 10 warm contacts, send 3 messages", "kind": "consultancy" },
+        { "start": "07:00", "end": "16:00", "title": "Work", "kind": "work", "block": true },
+        { "start": "07:45", "end": "08:15", "title": "Learning: one .NET AI tutorial", "kind": "craft" },
+        { "start": "08:15", "end": "08:45", "title": "5 km run, easy pace", "kind": "health" },
+        { "start": "08:45", "end": "09:30", "title": "Admin and deploy check", "kind": "work" },
+        { "start": "09:30", "end": "10:00", "title": "Review Saturday run book and rollback", "kind": "work" },
+        { "start": "10:00", "end": "11:00", "title": "Meeting", "kind": "work" },
+        { "start": "11:00", "end": "12:30", "title": "Monday deck and 2027 recurring meetings", "kind": "work" },
+        { "start": "12:30", "end": "13:30", "title": "Lunch and a 20-minute nap", "kind": "personal" },
+        { "start": "13:30", "end": "15:30", "title": "Organise report objectives", "kind": "work" },
+        { "start": "15:30", "end": "16:30", "title": "Meeting", "kind": "work" },
+        { "start": "16:30", "end": "17:15", "title": "Errand on the way home", "kind": "personal" },
+        { "start": "17:30", "end": "18:30", "title": "Family time", "kind": "family" },
+        { "start": "21:30", "end": "21:45", "title": "Lights out", "kind": "health" }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "events": [
+        { "start": "07:00", "end": "16:00", "title": "Work", "kind": "work", "block": true },
+        { "start": "12:30", "end": "13:30", "title": "Mosque", "kind": "deen" },
+        { "start": "13:30", "end": "14:00", "title": "Family lunch", "kind": "family" }
+      ]
+    },
+    { "date": "2026-12-12", "events": [] },
+    {
+      "date": "2026-12-13",
+      "events": [
+        { "start": "20:30", "end": "21:00", "title": "Plan and prep for the week", "kind": "personal" }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "events": [ { "start": "07:00", "end": "16:00", "title": "Work", "kind": "work", "block": true } ]
+    },
+    {
+      "date": "2026-12-15",
+      "events": [ { "start": "07:00", "end": "16:00", "title": "Work", "kind": "work", "block": true } ]
+    },
+    {
+      "date": "2026-12-16",
+      "events": [
+        { "allDay": true, "title": "Two family birthdays", "kind": "family" },
+        { "start": "07:00", "end": "16:00", "title": "Work", "kind": "work", "block": true },
+        { "start": "19:30", "end": "20:00", "title": "Family time", "kind": "family" }
+      ]
+    }
+  ],
+  "shortlist": [
+    { "title": "Verify the prepaid deploy", "priority": "career", "due": "2026-12-10" },
+    { "title": "Review Saturday run book and rollback", "priority": "career", "due": "2026-12-10" },
+    { "title": "Monday deck and 2027 recurring meetings", "priority": "career", "due": "2026-12-10" },
+    { "title": "Organise report objectives", "priority": "career", "due": "2026-12-10" },
+    { "title": "Send 3 consulting outreach messages", "priority": "consultancy", "due": "2026-12-10" },
+    { "title": "One .NET AI tutorial", "priority": "craft", "due": "2026-12-10" },
+    { "title": "Book Friday's haircut", "priority": "home", "due": "2026-12-10" },
+    { "title": "Buy a shirt for the wedding", "priority": "family", "due": "2026-12-10" }
+  ]
+}

@@ -32,6 +32,11 @@ else
         </div>
     </section>
 
+    @if (_today is not null && (_today.Days.Count > 0 || _today.Shortlist.Count > 0))
+    {
+        <TodayPanel Today="_today" Plan="_plan" />
+    }
+
     <section>
         <h2 class="section-title">Focus now</h2>
         <div class="focus-strip">
@@ -94,6 +99,11 @@ else
 
 @code {
     private Plan? _plan;
-    protected override async Task OnInitializedAsync() => _plan = await Plans.GetAsync();
+    private TodaySnapshot? _today;
+    protected override async Task OnInitializedAsync()
+    {
+        _plan = await Plans.GetAsync();
+        _today = await Plans.GetTodayAsync();
+    }
     private static string Pct(double v) => $"{Math.Round(v * 100)}%";
 }

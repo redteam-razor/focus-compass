@@ -1,0 +1,102 @@
+@* Calendar snapshot (day tabs) and the to-do shortlist. *@
+
+<section class="today">
+    <div class="agenda">
+        <div class="panel-head">
+            <h2 class="section-title">Calendar</h2>
+            <span class="snap">Snapshot @SnapAge</span>
+        </div>
+        <div class="day-tabs" role="tablist">
+            @foreach (var d in Days)
+            {
+                <button role="tab" class="@(d == _day ? "on" : "")" @onclick="() => _day = d">
+                    <b>@DayLabel(d.Date)</b><small>@d.Date.ToString("d MMM")</small>
+                </button>
+            }
+        </div>
+        @if (_day is not null)
+        {
+            var bands = _day.Events.Where(e => e.Block || e.AllDay).ToList();
+            var rows = _day.Events.Where(e => !e.Block && !e.AllDay).OrderBy(e => e.Start).ToList();
+            @foreach (var b in bands)
+            {
+                <div class="band" style="--accent:@Color(b.Kind)">
+                    <span>@(b.AllDay ? "All day" : $"{b.Start} – {b.End}")</span><b>@b.Title</b>
+                </div>
+            }
+            @if (rows.Count == 0)
+            {
+                <p class="empty">Nothing else scheduled.</p>
+            }
+            <ol class="agenda-list">
+                @foreach (var e in rows)
+                {
+                    <li class="@(IsNow(e) ? "now" : IsPast(e) ? "past" : "")" style="--accent:@Color(e.Kind)">
+                        <span class="ag-time">@e.Start<small>@e.End</small></span>
+                        <span class="ag-title">@e.Title @if (IsNow(e)) { <em>now</em> }</span>
+                    </li>
+                }
+            </ol>
+            <a class="gcal" href="@_day.GoogleLink" target="_blank" rel="noopener">Open this day in Google Calendar ↗</a>
+        }
+    </div>
+
+    <div class="shortlist">
+        <div class="panel-head">
+            <h2 class="section-title">Shortlist</h2>
+            <span class="snap">@Today.Shortlist.Count(s => s.Done)/@Today.Shortlist.Count done</span>
+        </div>
+        <ul>
+            @foreach (var s in Today.Shortlist.OrderBy(s => s.Done))
+            {
+                <li class="@(s.Done ? "done" : "")" style="--accent:@Color(s.Priority)">
+                    <span class="box">@(s.Done ? "✓" : "")</span>
+                    <span class="sl-title">@s.Title</span>
+                    <span class="sl-tag">@PriorityName(s.Priority)</span>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public TodaySnapshot Today { get; set; } = default!;
+    [Parameter, EditorRequired] public Plan Plan { get; set; } = default!;
+
+    private CalendarDay? _day;
+    private IEnumerable<CalendarDay> Days => Today.Days.Where(d => d.Date >= Dates.Today).OrderBy(d => d.Date).Take(7);
+
+    protected override void OnParametersSet() => _day ??= Days.FirstOrDefault();
+
+    private static readonly Dictionary<string, string> KindColors = new()
+    {
+        ["work"] = "career", ["career"] = "career", ["family"] = "family", ["health"] = "health",
+        ["deen"] = "deen", ["craft"] = "craft", ["consultancy"] = "consultancy", ["finances"] = "finances", ["home"] = "home"
+    };
+
+    private string Color(string kind) =>
+        KindColors.TryGetValue(kind, out var id) && Plan.Priorities.FirstOrDefault(p => p.Id == id) is { } p ? p.Color : "#9aa3b8";
+
+    private string PriorityName(string id) => Plan.Priorities.FirstOrDefault(p => p.Id == id)?.Name ?? "";
+
+    private static string DayLabel(DateOnly d) => (d.DayNumber - Dates.Today.DayNumber) switch
+    {
+        0 => "Today", 1 => "Tomorrow", _ => d.ToString("ddd")
+    };
+
+    private static TimeOnly NowTime => TimeOnly.FromDateTime(DateTime.UtcNow.AddHours(2));
+    private bool IsToday => _day?.Date == Dates.Today;
+    private bool IsNow(CalendarEvent e) => IsToday && T(e.Start) <= NowTime && NowTime < T(e.End);
+    private bool IsPast(CalendarEvent e) => IsToday && T(e.End) <= NowTime;
+    private static TimeOnly T(string? s) => TimeOnly.TryParse(s, out var t) ? t : TimeOnly.MinValue;
+
+    private string SnapAge
+    {
+        get
+        {
+            if (Today.Generated == default) return "not taken yet";
+            var mins = (int)(DateTimeOffset.UtcNow - Today.Generated).TotalMinutes;
+            return mins < 60 ? $"{Math.Max(mins, 0)} min ago" : mins < 1440 ? $"{mins / 60} h ago" : $"{mins / 1440} d ago";
+        }
+    }
+}
