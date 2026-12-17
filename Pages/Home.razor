@@ -9,34 +9,6 @@
 }
 else
 {
-    <section class="hero">
-        <div class="hero-text">
-            <p class="eyebrow">@_plan.Season</p>
-            <h1>@_plan.Vision</h1>
-            @if (_plan.Principles.Count > 0)
-            {
-                <ul class="principles">
-                    @foreach (var p in _plan.Principles) { <li>@p</li> }
-                </ul>
-            }
-            <p class="updated">Last updated by Chief @Dates.Relative(_plan.Updated)</p>
-        </div>
-        <div class="hero-stats">
-            <Ring Value="_plan.Progress" Color="#f5c46b" Size="150" />
-            <div class="stat-grid">
-                <div><b>@_plan.Priorities.Count</b><span>priorities</span></div>
-                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Doing)</b><span>in motion</span></div>
-                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Done)</b><span>done</span></div>
-                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Blocked)</b><span>blocked</span></div>
-            </div>
-        </div>
-    </section>
-
-    @if (_today is not null && (_today.Days.Count > 0 || _today.Shortlist.Count > 0))
-    {
-        <TodayPanel Today="_today" Plan="_plan" />
-    }
-
     <section>
         <h2 class="section-title">Focus now</h2>
         <div class="focus-strip">
@@ -82,6 +54,11 @@ else
         </div>
     </section>
 
+    @if (_today is not null && (_today.Days.Count > 0 || _today.Shortlist.Count > 0))
+    {
+        <TodayPanel Today="_today" Plan="_plan" />
+    }
+
     <section>
         <h2 class="section-title">Milestones ahead</h2>
         <ol class="timeline">
@@ -94,6 +71,29 @@ else
                 </li>
             }
         </ol>
+    </section>
+
+    <section class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">@_plan.Season</p>
+            <h1>@_plan.Vision</h1>
+            @if (_plan.Principles.Count > 0)
+            {
+                <ul class="principles">
+                    @foreach (var p in _plan.Principles) { <li>@p</li> }
+                </ul>
+            }
+            <p class="updated">Last updated by Chief @Dates.Relative(_plan.Updated)</p>
+        </div>
+        <div class="hero-stats">
+            <Ring Value="_plan.Progress" Color="#f5c46b" Size="150" />
+            <div class="stat-grid">
+                <div><b>@_plan.Priorities.Count</b><span>priorities</span></div>
+                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Doing)</b><span>in motion</span></div>
+                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Done)</b><span>done</span></div>
+                <div><b>@_plan.AllTasks.Count(t => t.Status == Status.Blocked)</b><span>blocked</span></div>
+            </div>
+        </div>
     </section>
 }
 
