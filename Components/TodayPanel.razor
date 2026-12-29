@@ -1,4 +1,5 @@
 @* Calendar snapshot (day tabs) and the to-do shortlist. *@
+@inject PlanService Plans
 
 <section class="today">
     <div class="agenda">
@@ -47,15 +48,16 @@
             <span class="snap">@Today.Shortlist.Count(s => s.Done)/@Today.Shortlist.Count done</span>
         </div>
         <ul>
-            @foreach (var s in Today.Shortlist.OrderBy(s => s.Done))
+            @foreach (var s in Today.Shortlist.Where(s => !(s.Done && Plans.HideDone)).OrderBy(s => s.Done).ToList())
             {
                 <li class="@(s.Done ? "done" : "")" style="--accent:@Color(s.Priority)">
-                    <span class="box">@(s.Done ? "✓" : "")</span>
+                    <Tick Done="s.Done" Label="@s.Title" OnToggle="() => Plans.ToggleAsync(Today, s)" />
                     <span class="sl-title">@s.Title</span>
                     <span class="sl-tag">@PriorityName(s.Priority)</span>
                 </li>
             }
         </ul>
+        <HideDone Count="Today.Shortlist.Count(s => s.Done)" OnChange="StateHasChanged" />
     </div>
 </section>
 

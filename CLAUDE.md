@@ -39,3 +39,9 @@ the check-in, commit and push.
 ## wwwroot/data/priorities.json: priorities > areas > tasks + milestones
 Task `status` is `Todo`, `Doing`, `Blocked` or `Done`; `"focus": true` pins it to "Focus now".
 Bump `updated` (yyyy-MM-dd) whenever you change it.
+
+## Ticks and tasks made on the page
+Reid can tick any task or shortlist item, hide completed ones and add his own tasks on the page. These live only in that
+browser's localStorage (`focus-compass.v1`), so they aren't in the repo, aren't public and Chief can't see them: ask him.
+A tick is matched by priority id, area name and task title, so rewording a title drops its tick. When a task is confirmed
+finished, set its `status` to `Done` here too.

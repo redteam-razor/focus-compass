@@ -1,0 +1,46 @@
+@* "+ Add task" button that opens a one-line form. *@
+@inject PlanService Plans
+
+@if (_open)
+{
+    <form class="quick-add" @onsubmit="Add" @onsubmit:preventDefault="true">
+        <input @ref="_input" @bind="_title" @bind:event="oninput" maxlength="160" placeholder="New task"
+               aria-label="@($"New task for {Priority.Name}")" />
+        <button type="submit" disabled="@string.IsNullOrWhiteSpace(_title)">Add</button>
+        <button type="button" class="plain" @onclick="() => _open = false">Close</button>
+    </form>
+}
+else
+{
+    <button type="button" class="quick-add-open" aria-label="@($"Add a task to {Priority.Name}")" @onclick="Open">+ Add task</button>
+}
+<span class="quick-add-note" role="status">@_note</span>
+
+@code {
+    [Parameter, EditorRequired] public Priority Priority { get; set; } = default!;
+    [Parameter] public EventCallback OnAdded { get; set; }
+
+    private ElementReference _input;
+    private bool _open, _focus;
+    private string _title = "", _note = "";
+
+    private void Open() { _open = _focus = true; _note = ""; }
+
+    private async Task Add()
+    {
+        if (string.IsNullOrWhiteSpace(_title)) return;
+        var title = _title.Trim();
+        await Plans.AddAsync(Priority, title);
+        _title = "";
+        _focus = true;
+        _note = Plans.Saved ? $"Added: {title}" : "Added, but this browser isn't saving changes.";
+        await OnAdded.InvokeAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_focus || !_open) return;
+        _focus = false;
+        await _input.FocusAsync();
+    }
+}

@@ -64,10 +64,16 @@ public sealed record Area
 public sealed record TaskItem
 {
     public string Title { get; init; } = "";
-    public Status Status { get; init; }
+    public Status Status { get; set; }
     public DateOnly? Due { get; init; }
     public bool Focus { get; init; }
     public string Note { get; init; } = "";
+
+    /// <summary>Set only on tasks added in the browser; those can be removed there too.</summary>
+    [JsonIgnore] public string? LocalId { get; init; }
+    /// <summary>The status in the JSON file, before any tick made in the browser.</summary>
+    [JsonIgnore] public Status FileStatus { get; set; }
+    [JsonIgnore] public bool IsDone => Status == Status.Done;
 }
 
 public sealed record Milestone

@@ -1,0 +1,20 @@
+@* Shows or hides ticked-off tasks. The choice is remembered in this browser. *@
+@inject PlanService Plans
+
+@if (Count > 0)
+{
+    <button type="button" class="hide-done" aria-pressed="@(Plans.HideDone ? "true" : "false")" @onclick="Flip">
+        @(Plans.HideDone ? $"Show completed ({Count})" : $"Hide completed ({Count})")
+    </button>
+}
+
+@code {
+    [Parameter] public int Count { get; set; }
+    [Parameter] public EventCallback OnChange { get; set; }
+
+    private async Task Flip()
+    {
+        await Plans.SetHideDoneAsync(!Plans.HideDone);
+        await OnChange.InvokeAsync();
+    }
+}

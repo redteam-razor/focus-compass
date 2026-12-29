@@ -12,16 +12,19 @@ else
     <section>
         <h2 class="section-title">Focus now</h2>
         <div class="focus-strip">
-            @foreach (var (p, a, t) in _plan.FocusTasks)
+            @foreach (var (p, a, t) in _plan.FocusTasks.ToList())
             {
-                <a class="focus-card" href="@($"p/{p.Id}")" style="--accent:@p.Color">
-                    <span class="focus-pri">@p.Icon @p.Name · @a.Name</span>
-                    <span class="focus-title">@t.Title</span>
+                <div class="focus-card" style="--accent:@p.Color">
+                    <a class="focus-pri" href="@($"p/{p.Id}")">@p.Icon @p.Name · @a.Name</a>
+                    <div class="focus-row">
+                        <Tick Done="t.IsDone" Label="@t.Title" OnToggle="() => Plans.ToggleAsync(p, a, t)" />
+                        <a class="focus-title" href="@($"p/{p.Id}")">@t.Title</a>
+                    </div>
                     <span class="focus-meta">
                         <StatusChip Status="t.Status" />
                         @if (t.Due is { } due) { <span class="due">due @Dates.Relative(due)</span> }
                     </span>
-                </a>
+                </div>
             }
         </div>
     </section>
@@ -31,6 +34,7 @@ else
         <div class="pri-grid">
             @foreach (var p in _plan.Priorities.OrderBy(p => p.Rank))
             {
+                <div class="pri-wrap" @key="p.Id">
                 <a class="pri-card" href="@($"p/{p.Id}")" style="--accent:@p.Color">
                     <div class="pri-head">
                         <span class="pri-rank">@p.Rank</span>
@@ -50,6 +54,8 @@ else
                         <div class="pri-next">⚑ @m.Title <em>@Dates.Short(m.Date)</em></div>
                     }
                 </a>
+                <QuickAdd Priority="p" OnAdded="StateHasChanged" />
+                </div>
             }
         </div>
     </section>

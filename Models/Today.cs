@@ -32,7 +32,7 @@ public sealed record CalendarEvent
 public sealed record ShortlistItem
 {
     public string Title { get; init; } = "";
-    public bool Done { get; init; }
+    public bool Done { get; set; }
     public string Priority { get; init; } = "";
     public DateOnly? Due { get; init; }
 }

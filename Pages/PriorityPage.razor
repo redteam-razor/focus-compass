@@ -29,10 +29,18 @@ else
         {
             <button class="@(f == _filter ? "on" : "")" @onclick="() => _filter = f">@FilterLabel(f)</button>
         }
+        <HideDone Count="_p.Count(Status.Done)" OnChange="StateHasChanged" />
     </div>
+    <div class="add-row" style="--accent:@_p.Color">
+        <QuickAdd @key="_p.Id" Priority="_p" OnAdded="StateHasChanged" />
+    </div>
+    @if (!Plans.Saved)
+    {
+        <p class="warn">This browser isn't saving changes, so ticks and new tasks will be lost when you leave.</p>
+    }
 
     <section class="area-grid" style="--accent:@_p.Color">
-        @foreach (var a in _p.Areas)
+        @foreach (var a in _p.Areas.ToList())
         {
             <article class="area">
                 <header>
@@ -42,17 +50,21 @@ else
                 @if (!string.IsNullOrWhiteSpace(a.Note)) { <p class="area-note">@a.Note</p> }
                 <div class="bar"><span style="width:@($"{Math.Round(a.Progress * 100)}%")"></span></div>
                 <ul class="tasks">
-                    @foreach (var t in a.Tasks.Where(Matches))
+                    @foreach (var t in a.Tasks.Where(Matches).ToList())
                     {
                         <li class="task task-@t.Status.ToString().ToLowerInvariant()">
-                            <span class="tick">@(t.Status == Status.Done ? "✓" : t.Focus ? "★" : "")</span>
+                            <Tick Done="t.IsDone" Label="@t.Title" OnToggle="() => Plans.ToggleAsync(_p, a, t)" />
                             <span class="task-body">
-                                <span class="task-title">@t.Title</span>
+                                <span class="task-title">@if (t.Focus) { <span class="star" title="Pinned to Focus now">★ </span> }@t.Title</span>
                                 @if (!string.IsNullOrWhiteSpace(t.Note)) { <small>@t.Note</small> }
                             </span>
                             <span class="task-meta">
                                 <StatusChip Status="t.Status" />
                                 @if (t.Due is { } d) { <span class="due">@Dates.Short(d)</span> }
+                                @if (t.LocalId is not null)
+                                {
+                                    <button type="button" class="remove" aria-label="@($"Remove {t.Title}")" title="Remove" @onclick="() => Plans.RemoveAsync(_p, a, t)">✕</button>
+                                }
                             </span>
                         </li>
                     }
@@ -93,7 +105,7 @@ else
         _loaded = true;
     }
 
-    private bool Matches(TaskItem t) => _filter is null || t.Status == _filter;
+    private bool Matches(TaskItem t) => _filter is null ? !(t.IsDone && Plans.HideDone) : t.Status == _filter;
     private static string FilterLabel(Status? s) => s switch
     {
         null => "All",
