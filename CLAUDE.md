@@ -37,7 +37,7 @@ sanitise titles per the rules above, rewrite `today.json`, set `generated`, upda
 the check-in, commit and push.
 
 ## wwwroot/data/priorities.json: priorities > areas > tasks + milestones
-Task `status` is `Todo`, `Doing`, `Blocked` or `Done`; `"focus": true` pins it to "Focus now".
+Task `status` is `Todo`, `Doing`, `Blocked` or `Done`; `"focus": true` pins it to "Focus now"; `"daily": true` marks a habit that repeats every day (shown with a "Daily" tag).
 Bump `updated` (yyyy-MM-dd) whenever you change it.
 
 ## Ticks and tasks made on the page

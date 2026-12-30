@@ -2,7 +2,7 @@
   "owner": "Reid",
   "season": "Season 1 · Dec 2026 – Apr 2027",
   "vision": "Work with focus, let AI carry the load, and spend the time won on my family, my deen and my craft.",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "principles": [
     "Home by 4:30 for the kids",
     "Deep work before shallow work",
@@ -368,6 +368,13 @@
           "name": "Software engineering",
           "tasks": [
             {
+              "title": "Daily 5 outreach",
+              "status": "Doing",
+              "focus": true,
+              "daily": true,
+              "note": "Every day: at least 5"
+            },
+            {
               "title": "Update LinkedIn to the software engineer profile",
               "status": "Todo"
             },
@@ -377,7 +384,7 @@
             },
             {
               "title": "Set a daily outreach target",
-              "status": "Todo"
+              "status": "Done"
             },
             {
               "title": "Continue the .NET learning path",

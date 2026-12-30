@@ -203,3 +203,4 @@ section { margin-top: 44px; }
 .remove:hover { color: var(--text); }
 .warn { color: #ff9c9c; font-size: .9rem; }
 .tickbox:focus-visible, .quick-add button:focus-visible, .quick-add input:focus-visible, .quick-add-open:focus-visible, .hide-done:focus-visible, .remove:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.chip-daily { background: rgba(245,196,107,.18); color: #f5c46b; }

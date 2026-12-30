@@ -22,6 +22,7 @@ else
                     </div>
                     <span class="focus-meta">
                         <StatusChip Status="t.Status" />
+                                @if (t.Daily) { <span class="chip chip-daily">↻ Daily</span> }
                         @if (t.Due is { } due) { <span class="due">due @Dates.Relative(due)</span> }
                     </span>
                 </div>

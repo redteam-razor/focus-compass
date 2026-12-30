@@ -67,6 +67,8 @@ public sealed record TaskItem
     public Status Status { get; set; }
     public DateOnly? Due { get; init; }
     public bool Focus { get; init; }
+    /// <summary>A habit that repeats every day; shown with a "Daily" tag.</summary>
+    public bool Daily { get; init; }
     public string Note { get; init; } = "";
 
     /// <summary>Set only on tasks added in the browser; those can be removed there too.</summary>

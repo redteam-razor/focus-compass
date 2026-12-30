@@ -60,6 +60,7 @@ else
                             </span>
                             <span class="task-meta">
                                 <StatusChip Status="t.Status" />
+                                @if (t.Daily) { <span class="chip chip-daily">↻ Daily</span> }
                                 @if (t.Due is { } d) { <span class="due">@Dates.Short(d)</span> }
                                 @if (t.LocalId is not null)
                                 {
